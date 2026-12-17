@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ConsultorioDb.Models.Paciente>
+@{
+    ViewData["Title"] = "Pacientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Pacientes</h2>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Paciente</a>
+</div>
+
+<partial name="_ResumenBox" model="(int)(ViewBag.TotalPacientes ?? 0)" />
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Telefono</td>
+            </tr>
+        }
+    </tbody>
+</table>
